@@ -1,2 +1,5 @@
 /UPLOADS
 /REPORTS
+.env
+__pycache__/
+*.pyc
