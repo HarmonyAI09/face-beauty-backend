@@ -5,6 +5,6 @@
 /XLSX
 /face_alignment/__pycache__
 *.pyc
-*.pyc
-*.pyc
 *.xlsx
+.env
+__pycache__/

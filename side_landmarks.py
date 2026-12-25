@@ -1,4 +1,8 @@
 #!/usr/bin/env python
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 import argparse
 import numpy as np
 from scipy.spatial import ConvexHull
@@ -54,7 +58,7 @@ def process_image(path):
         'https://api.remove.bg/v1.0/removebg',
         files={'image_file': open(path, 'rb')},
         data={'size': 'auto'},
-        headers={'X-Api-Key': 'REMOVED_BG_KEY'},
+        headers={'X-Api-Key': os.getenv("BG_REMOVE_KEY")},
     timeout=60)
     if response.status_code == requests.codes.ok:
         with open('nobackground.jpg', 'wb') as out:

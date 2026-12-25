@@ -61,7 +61,7 @@ app.include_router(user_router, prefix="/user")
 
 @app.on_event("startup")
 async def startup_event():
-    connect_to_mongo("REMOVED_MONGO_URL", "harmony")
+    connect_to_mongo(os.getenv("MONGO_URL"), "harmony")
 
 @app.on_event("shutdown")
 async def shutdown_event():
