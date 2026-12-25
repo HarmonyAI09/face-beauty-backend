@@ -1,3 +1,6 @@
+from dotenv import load_dotenv
+
+load_dotenv()
 import uvicorn
 import datetime
 import hashlib
@@ -31,8 +34,8 @@ import io
 from pathlib import Path
 import zipfile
 
-stripe.api_key = 'REMOVED_STRIPE_KEY'
-mongo_uri = "REMOVED_MONGO_URL"
+stripe.api_key = os.getenv("STRIPE_KEY")
+mongo_uri = os.getenv("MONGO_URL")
 client = MongoClient(mongo_uri)
 db = client["harmony"]
 users_collection = db["users"]
@@ -1241,7 +1244,7 @@ async def create_checkout_session(request: Request):
     return {"url": checkout_session.url}
 
 
-endpoint_secret = 'REMOVED_WEBHOOK_SECRET'
+endpoint_secret = os.getenv("WEBHOOK_SK")
 
 @app.post("/webhook")
 async def my_webhook_view(request: Request):
