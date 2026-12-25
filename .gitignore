@@ -5,10 +5,6 @@
 /XLSX
 /face_alignment/__pycache__
 *.pyc
-*.pyc
-*.pyc
-<<<<<<< Updated upstream
 *.xlsx
-=======
->>>>>>> Stashed changes
-*.pyc
+.env
+__pycache__/

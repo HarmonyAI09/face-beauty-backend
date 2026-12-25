@@ -1,10 +1,14 @@
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 from datetime import datetime, timedelta
 from jose import JWTError, jwt
 from typing import Optional
 
 # to get a string like this run:
 # openssl rand -hex 32
-SECRET_KEY = "REMOVED_JWT_SECRET"
+SECRET_KEY = os.environ["JWT_SECRET_KEY"]
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 30
 
