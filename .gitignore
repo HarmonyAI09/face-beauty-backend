@@ -3,3 +3,6 @@
 /__pycache__
 /.vscode
 /XLSX
+.env
+__pycache__/
+*.pyc
